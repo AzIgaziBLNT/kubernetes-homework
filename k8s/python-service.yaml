@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: fndcvh
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+    - port: 12121
+      targetPort: 5000

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes Homework</title>
+</head>
+<body>
+  <h1>Kubernetes Two-Tier Web Application</h1>
+  <button onclick="callApi('/api/message')">Get Message</button>
+  <button onclick="callApi('/api/info')">Get Backend Info</button>
+  <button onclick="callApi('/api/compute?seconds=5')">Run Compute (5s)</button>
+  <pre id="output"></pre>
+  <script>
+    async function callApi(path) {
+      const output = document.getElementById('output');
+      output.textContent = 'Loading...';
+      try {
+        const res = await fetch(path);
+        const data = await res.json();
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        output.textContent = String(err);
+      }
+    }
+  </script>
+</body>
+</html>
