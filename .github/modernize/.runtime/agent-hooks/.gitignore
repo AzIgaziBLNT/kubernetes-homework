@@ -1,0 +1,17 @@
+*.save
+*.swp
+*.swo
+*~
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.pem
+*.key
+.env
+kubeconfig
+*.tgz

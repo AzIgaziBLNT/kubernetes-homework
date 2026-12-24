@@ -1,0 +1,83 @@
+python:
+  image:
+    repository: blnt04/kubernetes-homework-python-app
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  replicas: 2
+  containerPort: 5000
+  appMode: "server"
+  service:
+    type: ClusterIP
+    port: 12121
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+  hpa:
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 50
+
+nginx:
+  image:
+    repository: nginx
+    tag: "stable"
+  replicas: 1
+  containerPort: 80
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 30333
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+  indexHtml: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>Kubernetes Homework</title>
+    </head>
+    <body>
+      <h1>Kubernetes Two-Tier Web Application</h1>
+      <button onclick="callApi('/api/message')">Get Message</button>
+      <button onclick="callApi('/api/info')">Get Backend Info</button>
+      <button onclick="callApi('/api/compute?seconds=5')">Run Compute (5s)</button>
+      <pre id="output"></pre>
+      <script>
+        async function callApi(path) {
+          const output = document.getElementById('output');
+          output.textContent = 'Loading...';
+          try {
+            const res = await fetch(path);
+            const data = await res.json();
+            output.textContent = JSON.stringify(data, null, 2);
+          } catch (err) {
+            output.textContent = String(err);
+          }
+        }
+      </script>
+    </body>
+    </html>
+
+loadGenerator:
+  replicas: 1
+  appMode: "load-generator"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+  config:
+    requestInterval: 1
+    computeDuration: 5
+    concurrentRequests: 3
