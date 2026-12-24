@@ -186,13 +186,13 @@ A `helm uninstall` eltávolítja a chart által telepített összes erőforrást
 
 
 #### Python, Nginx Pod törlése és automatikus pótlása  
-    ![](screenshots/11.png)
+![](screenshots/11.png)
 
 #### Python rolling update  
-    ![](screenshots/14.png)
+![](screenshots/14.png)
 
 #### Helm lint kimenet  
-    ![](screenshots/15.png)
+![](screenshots/15.png)
 
 #### Helm uninstall eredménye  
-    ![](screenshots/16.png)
+![](screenshots/16.png)
